@@ -14,7 +14,7 @@ let availableQuestions = [];
 let questions = [];
 
 const CORRECT_BONUS = 10;
-const MAX_QUESTIONS = 3;
+const MAX_QUESTIONS = 5;
 //fetching data from API
 const API_URL =
   "https://opentdb.com/api.php?amount=10&category=18&difficulty=medium&type=multiple";
