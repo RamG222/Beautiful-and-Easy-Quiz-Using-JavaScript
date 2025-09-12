@@ -1,64 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Quiz - Play</title>
-    <link rel="stylesheet" href="./app.css" />
-    <link rel="stylesheet" href="./game.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Quiz - Play</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./game.css" />
 </head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-[#121212] text-white font-[Poppins]">
 
-<body>
-    <div class="">
-        <div class="load-div">
-            <div id="loader"></div>
-        </div>
-        <div id="game" class="justify-center flex-column hidden">
-        <div id="hud">
-            <div id="hud-item">
-                <p id="progressText" class="hud-prefix">Question
-                    <div id="progressBar"> 
-                        <div id="progress-bar-full">
+  <div class="container mx-auto max-w-4xl w-full">
+    <div class="bg-white/10 backdrop-blur-lg p-8 md:p-12 rounded-2xl shadow-2xl border border-white/20">
 
-                        </div>
-                    </div>
-                </h1>
-                </p>
+      <!-- Loader -->
+      <div class="load-div">
+        <div id="loader"></div>
+      </div>
+
+      <!-- Game -->
+      <div id="game" class="hidden">
+        <div id="hud" class="flex justify-between mb-10">
+          <div id="hud-item">
+            <p id="progressText" class="hud-prefix">Question</p>
+            <div id="progressBar">
+              <div id="progress-bar-full"></div>
             </div>
+          </div>
+          <div id="hud-item" class="text-center">
+            <p class="hud-prefix">Score</p>
+            <h1 class="hud-main-text text-5xl font-bold" id="score">0</h1>
+          </div>
         </div>
-        <div id="hud">
-            <div id="hud-item">
-                <p class="hud-prefix">Score
-                <h1 class="hud-main-text" id="score">
-                    0
-                </h1>
-                </p>
-            </div>
-        </div>
-        
-        <h2 class="que" id="question"></h2>
-        <div class="choice-container">
-            <p class="choice-prefix">A</p>
-            <p class="choice-text" data-number="1"></p>
-        </div>
-        <div class="choice-container">
-            <p class="choice-prefix">B</p>
-            <p class="choice-text" data-number="2"></p>
-        </div>
-        <div class="choice-container">
-            <p class="choice-prefix">C</p>
-            <p class="choice-text" data-number="3"></p>
-        </div>
-        <div class="choice-container">
-            <p class="choice-prefix">D</p>
-            <p class="choice-text" data-number="4"></p>
-        </div>
-    </div>
-    </div>
 
-    <script src="./game.js"></script>
+        <h2 id="question" class="text-center text-3xl md:text-4xl font-semibold mb-8"></h2>
 
+        <!-- Choices -->
+        <div class="choice-container">
+          <p class="choice-prefix">A</p>
+          <p class="choice-text" data-number="1"></p>
+        </div>
+        <div class="choice-container">
+          <p class="choice-prefix">B</p>
+          <p class="choice-text" data-number="2"></p>
+        </div>
+        <div class="choice-container">
+          <p class="choice-prefix">C</p>
+          <p class="choice-text" data-number="3"></p>
+        </div>
+        <div class="choice-container">
+          <p class="choice-prefix">D</p>
+          <p class="choice-text" data-number="4"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
 </body>
-
 </html>

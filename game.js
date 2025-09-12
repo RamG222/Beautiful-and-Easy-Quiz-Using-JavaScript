@@ -15,87 +15,87 @@ let questions = [];
 
 const CORRECT_BONUS = 10;
 const MAX_QUESTIONS = 5;
-//fetching data from API
+
+// Fetching data from API
 const API_URL =
   "https://opentdb.com/api.php?amount=10&category=18&difficulty=medium&type=multiple";
+
 fetch(API_URL)
-  .then((response) => {
-    return response.json();
-  })
+  .then((response) => response.json())
   .then((loadedQuestions) => {
-    console.log(loadedQuestions.results);
-    // loadedQuestions.results fetches Result from this API
-    questions = loadedQuestions.results.map((loadedQuestions) => {
-      //fetching question from API
+    questions = loadedQuestions.results.map((loadedQuestion) => {
       const formattedQuestion = {
-        question: loadedQuestions.question,
+        question: loadedQuestion.question,
       };
-      //fetching choices from API
-      //adds wrong choices
-      const answerChoices = [...loadedQuestions.incorrect_answers];
-      // adds correct choice and randomizes choices
-      formattedQuestion.answer = Math.floor(Math.random() * 3) + 1;
+
+      // add incorrect answers
+      const answerChoices = [...loadedQuestion.incorrect_answers];
+
+      // insert correct answer at random position
+      formattedQuestion.answer = Math.floor(Math.random() * (answerChoices.length + 1)) + 1;
       answerChoices.splice(
         formattedQuestion.answer - 1,
         0,
-        loadedQuestions.correct_answer
+        loadedQuestion.correct_answer
       );
 
-      //adding all choices to formattedQuestion
+      // assign choices
       answerChoices.forEach((choice, index) => {
         formattedQuestion["choice" + (index + 1)] = choice;
       });
+
       return formattedQuestion;
     });
 
-    start();
+    startGame();
   })
-  .then(() => {})
   .catch((err) => {
     console.error(err);
   });
 
-function start() {
-  startgame();
-}
-
-startgame = () => {
+function startGame() {
   questionCounter = 0;
   score = 0;
-  availableQuestions = [...questions]; // copy question array
-  console.log(availableQuestions);
+  availableQuestions = [...questions];
   getNewQuestion();
   game.classList.remove("hidden");
   loader.classList.add("hidden");
-};
+}
 
-getNewQuestion = () => {
+function getNewQuestion() {
+  // increment first
+  questionCounter++;
+
+  // check if game is over
   if (availableQuestions.length === 0 || questionCounter > MAX_QUESTIONS) {
     localStorage.setItem("mostRecentScore", score);
     return window.location.assign("./end.html");
   }
 
-  questionCounter++;
-  progressText.innerText =
-    "Question " + questionCounter + " / " + MAX_QUESTIONS;
-  const setprogressbarwidht = (questionCounter / MAX_QUESTIONS) * 100;
-  progressBarFull.style.width = setprogressbarwidht + "%";
+  // update progress text and bar
+  progressText.innerText = `Question ${questionCounter} / ${MAX_QUESTIONS}`;
+  const setProgressBarWidth = (questionCounter / MAX_QUESTIONS) * 100;
+  progressBarFull.style.width = setProgressBarWidth + "%";
 
+  // pick a random question
   const questionIndex = Math.floor(Math.random() * availableQuestions.length);
   currentQuestion = availableQuestions[questionIndex];
-  question.innerText = currentQuestion.question;
+  question.innerHTML = currentQuestion.question; // decode HTML entities
 
+  // set choices
   choices.forEach((choice) => {
     const number = choice.dataset["number"];
-    choice.innerText = currentQuestion["choice" + number];
+    choice.innerHTML = currentQuestion["choice" + number];
   });
 
   availableQuestions.splice(questionIndex, 1);
   acceptingAnswers = true;
-};
+}
+
 choices.forEach((choice) => {
   choice.addEventListener("click", (e) => {
     if (!acceptingAnswers) return;
+
     acceptingAnswers = false;
     const selectedChoice = e.target;
     const selectedAnswer = selectedChoice.dataset["number"];
@@ -103,11 +103,12 @@ choices.forEach((choice) => {
     const classToApply =
       selectedAnswer == currentQuestion.answer ? "correct" : "incorrect";
 
-    if (classToApply == "correct") {
+    if (classToApply === "correct") {
       incrementScore(CORRECT_BONUS);
     }
 
     selectedChoice.parentElement.classList.add(classToApply);
+
     setTimeout(() => {
       selectedChoice.parentElement.classList.remove(classToApply);
       getNewQuestion();
@@ -115,7 +116,7 @@ choices.forEach((choice) => {
   });
 });
 
-incrementScore = (num) => {
+function incrementScore(num) {
   score += num;
   scoreText.innerText = score;
-};
+}
